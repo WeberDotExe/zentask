@@ -3,14 +3,10 @@ var allelem = document.querySelectorAll(".elem");
 var fullelem = document.querySelectorAll(".fullelem");
 var backbtn = document.querySelectorAll(".back");
 
-// Force hide ALL fullpages on every load — prevents stale display state
-fullelem.forEach((panel) => {
-    panel.style.display = "none";
-});
-
 allelem.forEach((elem) => {
     elem.addEventListener("click", () => {
         fullelem[elem.id].style.display = "block";
+       
     });
 });
 
@@ -233,7 +229,7 @@ function pomodoroFeature() {
   }
 
   function startTimer() {
-    if (isRunning) return;
+    if (isRunning) return; // prevent multiple intervals
 
     isRunning = true;
 
@@ -246,7 +242,7 @@ function pomodoroFeature() {
         isRunning = false;
         switchSession();
         updateTimer();
-        startTimer();
+        startTimer(); // auto-start next session
       }
     }, 1000);
   }
@@ -289,12 +285,14 @@ function dailyGoalsFeature() {
     intent: ""
   };
 
+  // Load if same day
   if (stored && stored.date === today) {
     dailyGoalsData = stored;
   } else {
     localStorage.setItem("dailyGoalsData", JSON.stringify(dailyGoalsData));
   }
 
+  // Populate UI
   goalInputs.forEach((input, idx) => {
     input.value = dailyGoalsData.goals[idx];
     input.addEventListener("input", () => {
@@ -306,6 +304,7 @@ function dailyGoalsFeature() {
   goalChecks.forEach((check, idx) => {
   const goalItem = check.closest(".goal-item");
 
+  // restore state
   if (dailyGoalsData.checked[idx]) {
     goalItem.classList.add("completed");
   }
@@ -362,7 +361,7 @@ themeToggleFeature();
 function weatherFeature() {
   
 var apikey = "77627f0d92a74ae3b0f100132262702"
-var city = 'auto:ip'
+var city = "Mumbai"
 var data = null
 var headerDate = document.querySelector(".header1 h1");
 var headerTarikh = document.querySelector(".header1 h2");
@@ -371,7 +370,6 @@ var condition = document.querySelector(".header2 h4");
 var heat = document.querySelector(".heat");
 var humidity = document.querySelector(".humidity");
 var wind = document.querySelector(".wind");
-var cities = document.querySelector(".header2 h4");
 async function apicall(){
   var response = await fetch(`http://api.weatherapi.com/v1/current.json?key=${apikey}&q=${city}`); 
   data = await response.json();
@@ -381,7 +379,6 @@ async function apicall(){
   heat.textContent = `Heat Index: ${data.current.feelslike_c}°C`;
   humidity.textContent = `Humidity: ${data.current.humidity}%`;
   wind.textContent = `Wind: ${data.current.wind_kph} km/h`;
-  cities.textContent = data.location.name;
 }
 apicall();
 
