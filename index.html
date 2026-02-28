@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zentask</title>
+    <script>
+      const t = localStorage.getItem("zentask-theme");
+      if (t) document.documentElement.setAttribute("data-theme", t);
+    </script>
+
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+  .fullelem { display: none !important; }
+</style>
+</head>
+<body>
+
+    <main>
+        <nav>
+            <div class="zentask-logo">
+                 <span class="zen">zen</span>
+                 <span class="task">task</span>
+                 <span class="dot"></span>
+            </div>
+            <button class="theme">Change Theme</button>
+        </nav>
+        <section class="all-elems">
+            <header>
+                <div class="header1">
+                    <h2></h2>
+                    <h1></h1>
+                    <h4>Mumbai (MH)</h4>
+                </div>
+                <div class="header2">
+                    <h2></h2>
+                    <h4></h4>
+                    <h3 class="heat"></h3>
+                    <h3 class="humidity"></h3>
+                    <h3 class="wind"></h3>
+                </div>
+            </header>
+           <div class="allfeatures">
+             <div class="todo elem" id="0">
+                <img class="todo-img">
+                <h2>To Do List</h2>
+            </div>
+            <div class="daily elem" id="1">
+                <img class="planner-img">
+                <h2>Daily Planner</h2>
+            </div> 
+            <div class="motivation elem" id="2">
+                <img class="motivation-img">
+                <h2>Motivation</h2>
+            </div>
+            <div class="pomodorro elem" id="3">
+                <img class="pomo-img">
+                <h2>Pomodoro Timer</h2>
+            </div>
+            <div class="daily-goals elem" id="4">
+                <img class="goals-img">
+                <h2>Daily Goals</h2>
+            </div>
+           </div>
+        </section>
+
+        <section class="fullelem todo-fullpage">
+            <button class="back" id="0">close</button>
+            <h2>Your Personalized Task List</h2>
+            <div class="todo-container">
+                <div class="addtask">
+                    <form >
+                        <input id="task-input" type="text" placeholder="Add a new task" id="taskInput">
+                        <textarea placeholder="Add Details" name="" id=""></textarea>
+                       <div class="mark-imp">
+                         <input type="checkbox" id="important" name="important">
+                        <label for="important">Mark as Important</label>
+                       </div>
+                        <button type="submit">Add Task</button>
+                    </form>
+                </div>
+                <div class="alltask">
+                </div>
+            </div>
+        </section>
+
+        <section class="fullelem daily-fullpage">
+            <button class="back" id="1">close</button>
+            <h2>Plan your Day to be more Productive</h2>
+            <div class="day-planner">
+               
+            </div>
+        </section>
+
+        <section class="fullelem motivation-fullpage">
+            <button class="back" id="2">close</button>
+            <div class="motivation-container">
+                <div class="motivation-wrapper">
+                    <div class="motivation-1">
+                        <h2>Quote of the day</h2>
+                    </div>
+                    <div class="motivation-2">
+                        <h3></h3>
+                    </div>
+                    <div class="motivation-3">
+                        <h3></h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="fullelem pomo-fullpage">
+            <button class="back" id="3">close</button>
+            <h1>Study with me!</h1>
+            <h4 class="session">Work Session</h4>
+            <div class="pomo-timer">
+                <h1>25:00</h1>
+                <button class="start-timer">Start</button>
+                <button class="pause-timer">Pause</button>
+                <button class="reset-timer">Reset</button>
+            </div>
+        </section>
+
+        <section class="fullelem goals-fullpage">
+            <button class="back" id="4">close</button>
+            <h1>daily goals </h1>
+
+             <div class="daily-goals-container">
+
+    <div class="goals-left">
+      <h3>Top 3 Wins Today</h3>
+
+      <div class="goal-item">
+        <input type="checkbox" />
+        <input type="text" placeholder="Goal 1">
+      </div>
+
+      <div class="goal-item">
+        <input type="checkbox" />
+        <input type="text" placeholder="Goal 2">
+      </div>
+
+      <div class="goal-item">
+        <input type="checkbox" />
+        <input type="text" placeholder="Goal 3">
+      </div>
+    </div>
+
+    <div class="goals-right">
+      <h3>Intent for Today</h3>
+      <textarea placeholder="How do you want to show up today?"></textarea>
+    </div>
+    </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
